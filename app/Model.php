@@ -62,6 +62,22 @@ final class Model
         return [$account, $rows, $next ? (int)end($rows)['id'] : null];
     }
 
+    public function redemptionLimit(int $client, int $gross): int
+    {
+        $account = $this->query(
+            'SELECT balance FROM bonus_accounts WHERE user_id=?', [$client]
+        )->fetch();
+        if (!$account) {
+            throw new DomainError('Бонусный счёт не найден.');
+        }
+        return $this->maximumRedemption((int)$account['balance'], $gross);
+    }
+
+    private function maximumRedemption(int $balance, int $gross): int
+    {
+        return min($balance, intdiv($gross, 500));
+    }
+
     public function purchase(int $operator, int $client, string $receipt, int $gross, int $redeem): void
     {
         $this->db->beginTransaction();
@@ -72,8 +88,9 @@ final class Model
             if (!$account) {
                 throw new DomainError('Бонусный счёт не найден.');
             }
-            if ($redeem > min((int)$account['balance'], intdiv($gross, 500))) {
-                throw new DomainError('Превышен доступный лимит списания.');
+            $limit = $this->maximumRedemption((int)$account['balance'], $gross);
+            if ($redeem > $limit) {
+                throw new DomainError("Превышен доступный лимит списания. Сейчас можно списать до $limit баллов.");
             }
             $earned = intdiv($gross - $redeem * 100, 2000);
             $this->query(

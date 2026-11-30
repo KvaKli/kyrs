@@ -38,7 +38,9 @@ $title = $headings[$route] ?? 'Сообщение системы';
 <label>Номер счёта<input name="client" type="number" min="1" max="4294967295" required></label>
 <label>Номер чека<input name="receipt" maxlength="40" pattern="[A-Za-z0-9\x2D]+" required></label>
 <label>Сумма, коп.<input name="gross" type="number" min="1" max="100000000" required></label>
-<label>Списать баллов<input name="redeem" type="number" min="0" max="200000" value="0" required></label>
+<label>Списать баллов<input name="redeem" type="number" min="0" max="200000" value="0" aria-describedby="redeem-limit" required></label>
+<p id="redeem-limit" role="status">Введите номер счёта и сумму покупки, чтобы узнать лимит.</p>
+<script src="/operator.js" defer></script>
 <button>Провести покупку</button></form>
 <?php elseif ($route === '/account'): ?>
 <dl><dt>Номер счёта</dt><dd><?= e($account['user_id']) ?></dd>

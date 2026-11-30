@@ -43,6 +43,23 @@ try {
         PDO::ATTR_EMULATE_PREPARES => false,
     ]);
     $model = new Model($db);
+    if ($method === 'GET' && $route === '/operator/limit') {
+        header('Content-Type: application/json; charset=UTF-8');
+        if (($user['role'] ?? '') !== 'operator') {
+            http_response_code(403);
+            echo json_encode(['error' => 'Для расчёта войдите как оператор.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        try {
+            $client = integer(is_string($_GET['client'] ?? null) ? $_GET['client'] : '', 1, 4294967295);
+            $gross = integer(is_string($_GET['gross'] ?? null) ? $_GET['gross'] : '', 1, 100000000);
+            echo json_encode(['limit' => $model->redemptionLimit($client, $gross)]);
+        } catch (DomainError $error) {
+            http_response_code(422);
+            echo json_encode(['error' => $error->getMessage()], JSON_UNESCAPED_UNICODE);
+        }
+        exit;
+    }
     if ($method === 'POST') {
         if (!hash_equals($_SESSION['csrf'], input('csrf'))) {
             http_response_code(403);
