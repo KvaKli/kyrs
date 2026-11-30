@@ -1,0 +1,10 @@
+body { font: 17px/1.5 system-ui; color: #172b38; background: #eff5f5; margin: 0; }
+header { background: #173a46; padding: 1rem; }
+nav { display: flex; gap: 1rem; align-items: center; }
+nav a { color: white; }
+main { max-width: 56rem; margin: 2rem auto; padding: 2rem; background: white; }
+label { display: grid; gap: .3rem; margin: .8rem 0; max-width: 27rem; }
+input, button { font: inherit; padding: .55rem; }
+button { background: #146455; color: white; }
+.table { overflow: auto; }
+td, th { padding: .55rem; text-align: left; }
