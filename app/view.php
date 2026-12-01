@@ -21,7 +21,7 @@ $title = $headings[$route] ?? 'Сообщение системы';
 </head>
 <body>
 <header><nav aria-label="Основная навигация">
-<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✦</span>Программа лояльности</a>
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">𐂂</span>Программа лояльности</a>
 <div class="nav-actions">
 <?php if ($user): ?>
 <form method="post" action="/logout">

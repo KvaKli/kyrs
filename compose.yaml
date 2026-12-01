@@ -5,7 +5,7 @@ services:
       MYSQL_RANDOM_ROOT_PASSWORD: "yes"
       MYSQL_DATABASE: loyalty
       MYSQL_USER: loyalty
-      MYSQL_PASSWORD: ${LOYALTY_DB_PASSWORD:?Set LOYALTY_DB_PASSWORD}
+      MYSQL_PASSWORD: ${LOYALTY_DB_PASSWORD:-LoyaltyLocal2026}
     volumes:
       - data:/var/lib/mysql
       - ./db/schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
@@ -19,7 +19,7 @@ services:
     environment:
       LOYALTY_DSN: mysql:host=db;dbname=loyalty;charset=utf8mb4
       LOYALTY_DB_USER: loyalty
-      LOYALTY_DB_PASSWORD: ${LOYALTY_DB_PASSWORD:?Set LOYALTY_DB_PASSWORD}
+      LOYALTY_DB_PASSWORD: ${LOYALTY_DB_PASSWORD:-LoyaltyLocal2026}
     ports: ["127.0.0.1:${LOYALTY_PORT:-8000}:8000"]
     depends_on:
       db:
