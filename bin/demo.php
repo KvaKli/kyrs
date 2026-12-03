@@ -6,8 +6,8 @@ if (PHP_SAPI !== 'cli') {
 }
 
 $accounts = [
-    ['demo-operator@example.test', 'DemoOperator2026!', 'operator'],
-    ['demo-client@example.test', 'DemoClient2026!', 'client'],
+    ['demo-operator@example.test', 'DemoOperator', 'operator'],
+    ['demo-client@example.test', 'DemoClient', 'client'],
 ];
 
 try {
